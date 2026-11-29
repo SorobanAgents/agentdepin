@@ -1,0 +1,16 @@
+{
+  "protocol": "AgentDePIN",
+  "version": "0.1.0",
+  "network": "stellar-mainnet-protocol-30",
+  "txHash": "1b99db5119f66231ea4f0288a9cc3f4432fb5a488eed687cab08ada29b0d0d12",
+  "ledger": 65730759,
+  "memo": "depin-ev-mx1k8hhc",
+  "hardwareNode": "GBHM5SCH2R5W5S63HVMQCXOFGCEXPSE2KL4GYRJY7GRTL4MYDB6M2CKY",
+  "beneficiary": "GBHRSZLBJNR32ERCZT6PE3HJVVQGXT5KWQXGL5SVEPJXUQUDXSDBCWVE",
+  "deviceTypes": [
+    "ev_charger",
+    "solar_inverter"
+  ],
+  "totalUnitsMetered": 150,
+  "timestamp": "2026-11-29T08:11:25.772Z"
+}
