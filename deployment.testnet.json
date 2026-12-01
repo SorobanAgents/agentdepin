@@ -1,0 +1,16 @@
+{
+  "contractId": "CB52ZC6RL7ZVJSZSCANYVCK7T5LDU7C724GBYE3UIKZAGYFQQOGYNGCE",
+  "wasmHashHex": "558c01bab41ef53b4572f68e40a26206378ea5e4f8f5aa0e0b7c855a60bab562",
+  "wasmSizeKb": "20.04",
+  "uploadTxHash": "39f0d1997e01e0edb6f1722bcf6b6e9b4f4fcf16176c1ffcb5c3bb01b22b1037",
+  "createTxHash": "a7005ae0046341b4790050417589371aaba24489e5b14315c8b42d9280d73ac0",
+  "network": "Stellar Testnet",
+  "tokenAddress": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+  "explorerUrl": "https://stellar.expert/explorer/testnet/contract/CB52ZC6RL7ZVJSZSCANYVCK7T5LDU7C724GBYE3UIKZAGYFQQOGYNGCE",
+  "verifiedTxs": {
+    "registerTx": "bf12f01b8d6598d87599d429aa83c8db9287ee5c8cf8c39bd00da13756b7218e",
+    "fundChannelTx": "29e7dcca9582842c34957d33b01aa2ec237bd6ba2612b5d84587986ab1b6c22a",
+    "verifiedTickTx": "e8a45111bba2b55c7f7eb753d7e903b60aac2196f5d8a1079828c19abcf717ad",
+    "settleStreamTx": "968c4bb624d31b631974b8f8ceb21a017c686287e0c7b735dc60c4447dce2cd9"
+  }
+}
