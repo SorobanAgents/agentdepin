@@ -1,0 +1,13 @@
+broker:
+  host: localhost
+  port: 1883
+  client_id: agentdepin-scada-bridge
+mappings:
+  - topic: "scada/ev/charger-01/telemetry"
+    device_id: 1
+    unit_field: "watt_hours"
+    rate_stroops_per_unit: 500
+  - topic: "scada/solar/inverter-02/telemetry"
+    device_id: 2
+    unit_field: "watt_hours"
+    rate_stroops_per_unit: 200
