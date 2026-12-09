@@ -7,7 +7,7 @@
   "types": "dist/index.d.ts",
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "test": "node test/test-agentdepin.js",
+    "test": "node test/test-agentdepin.js && node test/test-stablecoin-streams.js",
     "verify:mainnet": "npx tsx scripts/verify-mainnet-agentdepin.ts"
   },
   "keywords": [

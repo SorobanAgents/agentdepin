@@ -1,5 +1,5 @@
-import { DeviceConfig, DeviceType, DePinFleetStats, StreamSettlementResult, StreamTelemetryTick } from '../types/index.js';
-import { DePinStreamChannel } from './stream-channel.js';
+import { DeviceConfig, DeviceType, DePinFleetStats, StreamAssetCode, StreamSettlementResult, StreamTelemetryTick } from '../types/index.js';
+import { DePinStreamChannel, STELLAR_STREAM_ASSETS } from './stream-channel.js';
 
 export class AgentDePinNode {
   private channels: Map<number, DePinStreamChannel> = new Map();
@@ -17,7 +17,8 @@ export class AgentDePinNode {
     deviceType: DeviceType,
     recipientPublicKey: string,
     rateStroopsPerUnit: number = 100, // 0.00001 XLM / unit
-    unitName: string = 'watt_hour'
+    unitName: string = 'watt_hour',
+    assetCode: StreamAssetCode = 'XLM'
   ): DeviceConfig {
     const deviceId = this.nextDeviceId++;
     const config: DeviceConfig = {
@@ -28,6 +29,7 @@ export class AgentDePinNode {
       rateStroopsPerUnit,
       unitName,
       active: true,
+      asset: STELLAR_STREAM_ASSETS[assetCode],
     };
 
     const channel = new DePinStreamChannel(config);
