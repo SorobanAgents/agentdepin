@@ -1,4 +1,31 @@
-import { DeviceConfig, DeviceType, StreamSettlementResult, StreamTelemetryTick } from '../types/index.js';
+import {
+  DeviceConfig,
+  DeviceType,
+  Sep41AssetDescriptor,
+  StreamAssetCode,
+  StreamSettlementResult,
+  StreamTelemetryTick,
+} from '../types/index.js';
+
+export const STELLAR_STREAM_ASSETS: Record<StreamAssetCode, Sep41AssetDescriptor> = {
+  XLM: {
+    code: 'XLM',
+    contractId: 'CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC',
+    decimals: 7,
+  },
+  USDC: {
+    code: 'USDC',
+    contractId: 'CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75',
+    issuer: 'GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN',
+    decimals: 7,
+  },
+  EURC: {
+    code: 'EURC',
+    contractId: 'CDTKPWPLOURQA2SGTKTUQOWRCBZEORB4BWBOMJ3D3ZTQQSGE5F6WQL37',
+    issuer: 'GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2',
+    decimals: 7,
+  },
+};
 import * as crypto from 'crypto';
 
 export class DePinStreamChannel {
@@ -63,11 +90,18 @@ export class DePinStreamChannel {
       deviceId: this.config.deviceId,
       settledStroops: settledAmount,
       settledXlm: (settledAmount / 10_000_000).toFixed(6),
+      assetCode: this.getAsset().code,
+      settledAmountFormatted: `${(settledAmount / Math.pow(10, this.getAsset().decimals)).toFixed(6)} ${this.getAsset().code}`,
+      tokenContractId: this.getAsset().contractId,
       recipient: this.config.recipientPublicKey,
       txHash: txHash || '0x' + crypto.randomBytes(32).toString('hex'),
       ledgerSequence: ledgerSequence || 65730500,
       timestamp: new Date().toISOString(),
     };
+  }
+
+  public getAsset(): Sep41AssetDescriptor {
+    return this.config.asset ?? STELLAR_STREAM_ASSETS.XLM;
   }
 
   public getChannelStatus() {
@@ -78,6 +112,8 @@ export class DePinStreamChannel {
       totalUnitsMetered: this.totalUnitsMetered,
       totalSettledStroops: this.totalSettledStroops,
       totalSettledXlm: (this.totalSettledStroops / 10_000_000).toFixed(6),
+      assetCode: this.getAsset().code,
+      tokenContractId: this.getAsset().contractId,
       recentTicksCount: this.tickHistory.length,
     };
   }

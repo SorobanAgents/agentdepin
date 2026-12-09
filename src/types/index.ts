@@ -5,6 +5,15 @@ export type DeviceType =
   | 'smart_meter' 
   | 'compute_cluster';
 
+export type StreamAssetCode = 'XLM' | 'USDC' | 'EURC';
+
+export interface Sep41AssetDescriptor {
+  code: StreamAssetCode;
+  contractId: string;
+  issuer?: string;
+  decimals: number;
+}
+
 export interface DeviceConfig {
   deviceId: number;
   deviceType: DeviceType;
@@ -13,6 +22,7 @@ export interface DeviceConfig {
   rateStroopsPerUnit: number;
   unitName: string; // 'watt_hour', 'second', 'kwh', 'sensor_reading'
   active: boolean;
+  asset?: Sep41AssetDescriptor;
 }
 
 export interface StreamTelemetryTick {
@@ -30,6 +40,9 @@ export interface StreamSettlementResult {
   deviceId: number;
   settledStroops: number;
   settledXlm: string;
+  assetCode?: StreamAssetCode;
+  settledAmountFormatted?: string;
+  tokenContractId?: string;
   recipient: string;
   txHash?: string;
   ledgerSequence?: number;
